@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="QA engineer and test automation developer based in Minneapolis, MN.">
+<meta name="description" content="QA analyst and test automation developer based in Minneapolis, MN.">
 <style>:root{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Ahmed Ayub</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -376,7 +376,7 @@ pre.code code { font-family: var(--font-mono); font-size: 0.73rem; line-height: 
 <div class="wrap">
   <header class="mast">
     <h1>Ahmed Ayub</h1>
-    <p class="role">QA engineer and test automation developer</p>
+    <p class="role">QA analyst and test automation developer</p>
     <ul class="contact">
       <li>Minneapolis, MN</li>
       <li><a href="mailto:ahmedayub314@gmail.com">ahmedayub314@gmail.com</a></li>
@@ -384,8 +384,8 @@ pre.code code { font-family: var(--font-mono); font-size: 0.73rem; line-height: 
       <li><a href="https://www.linkedin.com/in/ahmed-ayub-qa">linkedin.com/in/ahmed-ayub-qa</a></li>
     </ul>
     <div class="intro">
-      <p>I test the systems where a wrong number has a consequence: wallets, payroll, claims, ledgers. The work is mostly proving which figure is authoritative and then proving the software agrees with it.</p>
-      <p>Four years of that across a real-money gaming platform, two Fortune 500 IT organizations, and four systems I built and tested myself. I write the automation, the test plans, and the reports, and I lead user acceptance testing with people who do not work in software.</p>
+      <p>I test the systems where a wrong number has a consequence. At Pidwin, since December 2025, that is wallet accounting on a real-money gaming platform, verified to the cent.</p>
+      <p>Before Pidwin I held analyst roles at Medtronic and then at Sleep Number, working on ServiceNow: routing, catalog ownership, and the QA and user acceptance testing before each release. On my own I built Harbor, a compliance and billing platform for Minnesota 245D providers, and an ARR reporting model on Databricks. I also built a bookkeeping platform for a janitorial company, and under contract with Voadera, SourceIQ, a sourcing platform for an Amazon seller.</p>
     </div>
   </header>
   <section>
@@ -534,6 +534,7 @@ pre.code code { font-family: var(--font-mono); font-size: 0.73rem; line-height: 
       <li>Wrote the requirements from primary sources, reading the state specification and regulation directly rather than working from summaries, and built a 14-file licensor packet that produces the evidence an auditor asks for.</li>
       <li>Designed the interface around two very different users, an agency owner on a desktop and a direct support professional clocking in on a phone, and verified every screen at 375 pixels as well as full width.</li>
       <li>Wrote the X12 837P claim file writer from the Minnesota Uniform Companion Guide rather than a library: ISA and GS envelopes through the 2400 service lines, atypical-provider billing where there is no NPI, and deterministic output so a test can compare a whole file. Every value the state's own guide leaves ambiguous is marked in the code to be confirmed against the test region before a real file is sent.</li>
+      <li>Hardened the platform's Claude integration on measurement rather than guesswork: separated cache-read from cache-creation tokens so prompt-cache cost is visible per call, sorted the tool definitions by name before every request because reordering them silently invalidates that cache, and added a startup check that flags any session combining private records, untrusted content and an outbound channel.</li>
     </ul>
 
       <figure class="shot">
@@ -658,7 +659,7 @@ function reasonFor(flags: EvvFlag[]): { reasonCode: string; reasonNote: string; 
       <p class="note">Built solo for a top Amazon US seller, who still runs their buying decisions on it. Published here with the client's agreement. The screenshots run against a synthetic database I built for this page, with invented brands and invented margins. Their real scan output is the whole value of the product to them, so it is not on a public page; what you are looking at is the software, not their buy list.</p>
       <p class="stack">TypeScript, Node/Express, React, PostgreSQL, Redis, BullMQ, Docker, Amazon SP-API</p>
     <ul class="points">
-      <li>17,500 lines of TypeScript across an Express backend, React frontend, and shared package, running on PostgreSQL, Redis, and BullMQ, containerized with Docker and deployed to a Linux host behind Caddy and HTTPS.</li>
+      <li>17,500 lines of TypeScript across an Express backend, React frontend, and shared package, built on PostgreSQL, Redis, and BullMQ, containerized with Docker and deployed to a Linux host behind Caddy and HTTPS.</li>
       <li>Built the React and TypeScript front end: 6,300 lines across 12 pages and a reusable component library (filter panels, detail drawers, stat cards, score rings, a schedule editor), with client-side routing, a shared auth context, error boundaries, and a typed REST client.</li>
       <li>Styled it on a Tailwind design system with a hand-built SVG icon set, kept responsive across desktop and tablet, and shipped it on Vite.</li>
       <li>Built the feature the business case rests on: parsing retailer model-number fields for concatenated values to find combo kits worth buying whole and reselling as separate units.</li>
@@ -875,13 +876,25 @@ export function categorizePending(db: DB): CategorizeSummary {
         </div>
       </div>
     </article>
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Operations &amp; P&amp;L Workbook in Google Sheets</h3>
+      </div>
+      <p class="where">Built solo for a junk removal company</p>
+      <p class="stack">Google Sheets</p>
+    <ul class="points">
+      <li>Built the workbook a business runs its day-to-day operations on: lead tracking, expenses and employee pay, all linked into one profit and loss statement.</li>
+      <li>Wired every tab to the profit and loss statement with formulas, so each lead, expense and pay entry is typed once and the totals update on their own.</li>
+    </ul>
+
+    </article>
   </section>
   <section>
     <h2>Where I have worked</h2>
     <article class="entry">
       <div class="entry-head">
         <h3>Pidwin</h3>
-        <span class="when">2025 - Present</span>
+        <span class="when">Dec 2025 - Present</span>
       </div>
       <p class="where">Qa Analyst · Test Automation — Miami, FL (Remote)</p>
       <p class="note">Quality engineering for Castle, a real-money online casino platform</p>
@@ -900,29 +913,32 @@ export function categorizePending(db: DB): CategorizeSummary {
       <li>Analyzed application logs, performance data, and incident trends to diagnose recurring issues and recommend corrective action.</li>
       <li>Participated in sprint planning, backlog refinement, standups, reviews, and retrospectives, tracking risks and deliverables across multiple environments.</li>
       <li>Coordinated release readiness and post-deployment verification across staging and development environments, flagging configuration drift after each deploy.</li>
+      <li>Wrote manual test cases from tickets and acceptance criteria, executed them on staging, and retested fixes to confirm each defect was resolved.</li>
+      <li>Troubleshot application issues across staging and development environments, using logs and database queries to isolate the cause before handing defects to developers.</li>
+      <li>Managed multiple tickets and test cycles at once, prioritizing verification work to meet release deadlines.</li>
     </ul>
 
     </article>
     <article class="entry">
       <div class="entry-head">
         <h3>Voadera</h3>
-        <span class="when">2026 - Present</span>
+        <span class="when">Jan 2026 - Present</span>
       </div>
-      <p class="where">Software Developer · Contract — Remote</p>
+      <p class="where">Software Developer (Contract) — Remote</p>
       <p class="note">SourceIQ, an Amazon arbitrage sourcing platform built for a top US seller</p>
     <ul class="points">
-      <li>Sole developer for a top Amazon US seller, building the sourcing system their buying decisions run on and working directly with the owner to define what qualifies as a buyable item.</li>
-      <li>Took it from spec to production alone: requirements, architecture, build, deployment, and the operational runbooks the team uses to run scans and refresh prices.</li>
+      <li>Sole developer for a top Amazon US seller, building the sourcing system for their buying decisions and working directly with the owner to define what qualifies as a buyable item.</li>
+      <li>Took it from spec to deployment alone: requirements, architecture, build, deployment, and the operational runbooks for running scans and refreshing prices.</li>
       <li>Integrated the output into the buying tooling the client already used, so sourced items land where their buyers work instead of in a second system to check.</li>
       <li>Set the accuracy bar the system is held to, since a bad match costs real money: exact-identifier matching only, a price plausibility guard, and a review queue for anything uncertain.</li>
-      <li>Still own it in production, including the price-refresh runbook, scan scheduling, and the database backups.</li>
+      <li>Ran it after launch, including the price-refresh runbook and scan scheduling.</li>
     </ul>
 
     </article>
     <article class="entry">
       <div class="entry-head">
         <h3>Sleep Number Corporation</h3>
-        <span class="when">2024 - 2025</span>
+        <span class="when">Sep 2024 - Dec 2025</span>
       </div>
       <p class="where">Data &amp; Systems Analyst — Minneapolis, MN</p>
       <p class="note">ServiceNow Virtual Agent automation and knowledge management modernization</p>
@@ -934,13 +950,16 @@ export function categorizePending(db: DB): CategorizeSummary {
       <li>Turned raw ServiceNow exports into dashboards and reports that leadership used to prioritize which automations to fund.</li>
       <li>Supported AI-assisted content workflows and content standards for the enterprise knowledge base, then measured search quality and adoption against the baseline.</li>
       <li>Facilitated requirements sessions across functional teams, built consensus on scope, and handed off process documentation and training material.</li>
+      <li>Supported IT service desk operations with ServiceNow analysis, troubleshooting the routing, escalation and approval issues the audit surfaced.</li>
+      <li>Delivered process improvement through automation: moving the highest-volume request types to self-service cut tickets for those request types by 30 percent and reduced the manual steps the service desk handled.</li>
+      <li>Managed multiple projects at once, prioritizing Virtual Agent automation, knowledge base and reporting work against their deadlines.</li>
     </ul>
 
     </article>
     <article class="entry">
       <div class="entry-head">
         <h3>Medtronic</h3>
-        <span class="when">2022 - 2023</span>
+        <span class="when">Aug 2022 - Dec 2023</span>
       </div>
       <p class="where">Business Systems Analyst — Mounds View, MN</p>
       <p class="note">ServiceNow catalog ownership, incident routing, and global IT portal redesign</p>
@@ -953,6 +972,8 @@ export function categorizePending(db: DB): CategorizeSummary {
       <li>Coordinated multilingual testing and feedback across multiple regions, checking functionality, usability, accessibility, and translation quality.</li>
       <li>Performed data cleansing, validation, and ownership analysis in ServiceNow and advanced Excel to resolve discrepancies and make reporting trustworthy.</li>
       <li>Built reports and dashboards that converted operational data into decisions for department leaders.</li>
+      <li>Supported IT service desk operations as the analyst for the ServiceNow catalog and incident routing, troubleshooting routing issues and resolving them at the root cause.</li>
+      <li>Delivered process improvement in ticket handling: catalog ownership and routing rule changes reduced misrouted tickets and made the service desk more efficient.</li>
     </ul>
 
     </article>
@@ -998,7 +1019,7 @@ export function categorizePending(db: DB): CategorizeSummary {
     <h2>Education</h2>
     <article class="entry">
       <h3>Bachelor of Science, Management Information Systems</h3>
-      <p class="where">University of Minnesota, Twin Cities — Minneapolis, MN</p>
+      <p class="where">University of Minnesota, Twin Cities, Minneapolis, MN. Graduated December 2025.</p>
       <p class="stack">Dean's List, GPA 3.6</p>
     </article>
   </section>
@@ -1008,7 +1029,7 @@ export function categorizePending(db: DB): CategorizeSummary {
     <p>A checker runs before anything is written. It refuses any figure that is not in the content file, and it refuses a duration or a count attached to the wrong employer, which is the mistake that is easy to make when you tailor the same history many times. If a claim will not trace, the build fails and nothing ships.</p>
     <p>I built that because I was applying to a lot of roles at once and wanted the documents to be auditable. It is also the shortest honest answer to what I think QA is.</p>
   </aside>
-  <footer>Generated from a single content file. 4 roles, 6 projects.</footer>
+  <footer>Generated from a single content file. 4 roles, 7 projects.</footer>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script>
